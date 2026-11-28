@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingeshwar R — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer, precise, no fluff
+   IDEA: a developer's workspace — terminal paths, numbered chapters, production metrics
+   PICTURE: hero monogram card styled like a live system status panel
+   COLOUR and TYPE: deep graphite ground, coral accent, cool blue support; Space Grotesk + JetBrains Mono
+   LAYOUT: sticky nav, hero split, numbered sections in a 1180px column, cards for work */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f7f9,#0c0f14);--panel:light-dark(#ffffff,#131821);--panel2:light-dark(#eef1f5,#1a2030);
+  --ink:light-dark(#0e1218,#e8ecf2);--soft:light-dark(#566070,#9aa4b4);--rule:light-dark(#dde2ea,#232a38);
+  --acc:light-dark(#d9432f,#ff6f5b);--blue:light-dark(#1f5fbf,#7fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#fff;padding:8px 14px;z-index:20}
+.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;text-decoration:none;margin-right:auto;letter-spacing:.5px}
+.brand span{color:var(--acc)}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--soft);padding:10px 0}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(40px,7vw,96px) 0 clamp(36px,5vw,64px)}
+.kicker{color:var(--acc);font-size:15px;margin:0 0 14px}
+h1{font-size:clamp(40px,5.6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.tagline{font-size:clamp(22px,2.6vw,28px);color:var(--soft);margin:0 0 20px;font-weight:500}
+.lede{color:var(--soft);max-width:58ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.status{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:24px;box-shadow:0 20px 50px -30px rgba(0,0,0,.6)}
+.status .top{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.avatar{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--blue));display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;flex:none}
+.status h3{margin:0;font-size:19px}
+.status small{color:var(--soft);font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 0 rgba(60,207,122,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(60,207,122,0)}100%{box-shadow:0 0 0 0 rgba(60,207,122,0)}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}html{scroll-behavior:auto}}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px dashed var(--rule);font-size:15px}
+.metric span:first-child{color:var(--soft)}
+.metric b{white-space:nowrap;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:5px 11px;border-radius:7px;background:var(--panel2);color:var(--ink);white-space:nowrap}
+.status .chips{margin-top:16px}
+section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--rule)}
+.label{color:var(--acc);font-size:14px;margin:0 0 8px}
+h2{font-size:clamp(30px,3.8vw,42px);line-height:1.1;margin:0 0 28px;text-wrap:balance}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 16px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.stat b{display:block;font-size:clamp(28px,3.2vw,36px);line-height:1.1;color:var(--acc);white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+.job{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,3vw,32px);margin-bottom:18px}
+.jobhead{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:6px}
+.job h3{margin:0;font-size:22px}
+.job .role{color:var(--blue);font-weight:600;margin:0 0 14px}
+.when{color:var(--soft);font-size:14px;white-space:nowrap}
+ul{margin:0 0 16px;padding-left:20px}li{margin:7px 0;color:var(--soft)}li b{color:var(--ink);font-weight:600}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.path{font-size:13px;color:var(--acc)}
+.card h3{margin:0;font-size:21px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card .res{color:var(--ink);font-weight:600;font-size:15px}
+.card .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.card .go .btn{min-height:40px;padding:0 14px;font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skill{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.skill h3{margin:0 0 12px;font-size:16px;color:var(--blue)}
+.edu{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.edu h3{margin:0 0 4px;font-size:21px}
+.edu p{margin:0;color:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.contact p{color:var(--soft);margin:0 0 20px;max-width:46ch}
+.links{display:grid;gap:12px}
+.link{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;text-decoration:none;min-height:56px}
+.link:hover{border-color:var(--acc)}
+.link small{display:block;color:var(--soft);font-size:13px}
+.link .addr{overflow-wrap:anywhere}
+.copy{font-size:13px;min-height:36px;padding:0 12px}
+footer{border-top:1px solid var(--rule);padding:28px 0 44px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.about,.contact{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.work,.skills{grid-template-columns:minmax(0,1fr)}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav><div class="wrap">
+  <a class="brand" href="#home">LINGESHWAR<span>.</span></a>
+  <div class="navlinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn pri" href="#contact">Contact Me</a>
+</div></nav>
+
+<main id="main">
+<div class="wrap">
+
+  <header class="hero" id="home">
+    <div>
+      <p class="kicker mono">Hi, I'm Lingeshwar R</p>
+      <h1>Software &amp; Machine Learning Engineer</h1>
+      <p class="tagline">Building AI systems that run in real time.</p>
+      <p class="lede">I take healthcare AI from research to production: training and evaluating models, then shipping them as fast, reliable APIs and real-time applications.</p>
+      <div class="cta">
+        <a class="btn pri" href="#work">View My Work</a>
+        <a class="btn" href="https://github.com/Lingesh-08">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/lingeshwar-/">LinkedIn</a>
+      </div>
+    </div>
+    <aside class="status" aria-label="Profile summary">
+      <div class="top">
+        <div class="avatar">LR</div>
+        <div><h3>Lingeshwar R</h3><small>B.Tech IT · SASTRA · 2028</small><br><span class="live">Open to internships</span></div>
+      </div>
+      <div class="metric"><span>API response time</span><b>18 s → 0.5 s</b></div>
+      <div class="metric"><span>Live transcription latency</span><b>0.5–0.8 s</b></div>
+      <div class="metric"><span>Prediction error vs baseline</span><b>−14%</b></div>
+      <div class="metric"><span>Bone age test error</span><b>4.63 months</b></div>
+      <div class="chips"><span class="chip">Backend</span><span class="chip">Machine Learning</span><span class="chip">LLMs</span><span class="chip">Healthcare AI</span></div>
+    </aside>
+  </header>
+
+  <section id="about">
+    <p class="label mono">01 · About</p>
+    <h2>Engineer first, researcher by habit</h2>
+    <div class="about">
+      <div>
+        <p>I'm an Information Technology student at SASTRA Deemed University who enjoys the full journey of a system: framing the problem, building the data pipeline, choosing and validating the model, and deploying it so people can actually use it.</p>
+        <p>My internships at IITM Pravartak and Ekko Medical Solutions put me on real clinical problems: predicting drug response from gene expression, transcribing doctors who switch languages mid-sentence, and automating medical coding. I care about measurable results, honest baselines and fast, dependable software.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>industry &amp; research internships</span></div>
+        <div class="stat"><b>200+</b><span>LeetCode problems solved</span></div>
+        <div class="stat"><b>25K+</b><span>ASR training pairs generated</span></div>
+        <div class="stat"><b>97%</b><span>faster production API</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="label mono">02 · Experience</p>
+    <h2>Where I've worked</h2>
+    <article class="job">
+      <div class="jobhead"><h3>IITM Pravartak Technologies Foundation</h3><span class="when">Jul 2026 – Present · Chennai</span></div>
+      <p class="role">Research Intern</p>
+      <ul>
+        <li>Built a drug suggestion system that predicts how 24 genes respond to <b>5 drugs</b> from one untreated sample, shortlisting drugs before costly lab tests.</li>
+        <li>Benchmarked 13 ML models on a 60-patient dataset; a 3-model ensemble <b>cut prediction error by 14%</b> over the baseline.</li>
+        <li>Developed a <b>RAG chatbot</b> using hybrid search (BM25 + Gemini embeddings) and function calling, giving cited answers from project data.</li>
+        <li>Accelerated the live API from <b>18 s to under 0.5 s</b> on a free hosting tier, with identical predictions.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">CatBoost</span><span class="chip">Gemini</span><span class="chip">React</span></div>
+    </article>
+    <article class="job">
+      <div class="jobhead"><h3>Ekko Medical Solutions</h3><span class="when">May 2026 – Jul 2026 · Chennai</span></div>
+      <p class="role">Software Developer Intern</p>
+      <ul>
+        <li>Engineered a full-stack real-time transcription platform for code-mixed Tamil, Hindi and English speech, integrating <b>3 services</b>.</li>
+        <li>Streamed 16 kHz browser audio over WebSockets to faster-whisper, delivering <b>stable live text in 0.5–0.8 s</b>.</li>
+        <li>Fine-tuned Gemma 4 (8B) with LoRA on 4.5K+ code-mixed pairs from a synthetic pipeline <b>generating 25K+ ASR error pairs</b>.</li>
+        <li>Automated clinical coding to SNOMED CT, LOINC and ICD-10, <b>handling 17/17 clinical terms in seconds</b>.</li>
+      </ul>
+      <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">faster-whisper</span><span class="chip">LoRA</span></div>
+    </article>
+  </section>
+
+  <section id="work">
+    <p class="label mono">03 · Selected Work</p>
+    <h2>Things I've built</h2>
+    <div class="work" id="workGrid"></div>
+  </section>
+
+  <section id="skills">
+    <p class="label mono">04 · Skills</p>
+    <h2>Tools I work with</h2>
+    <div class="skills" id="skillGrid"></div>
+  </section>
+
+  <section id="education">
+    <p class="label mono">05 · Education</p>
+    <h2>Education</h2>
+    <div class="edu">
+      <div><h3>SASTRA Deemed University</h3><p>B.Tech in Information Technology · CGPA 8.37/10</p></div>
+      <div class="when">2024 – 2028 · Thanjavur</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="label mono">06 · Contact</p>
+    <h2>Let's build something</h2>
+    <div class="contact">
+      <div>
+        <p>Open to software engineering, machine learning and research internships. The fastest way to reach me is email.</p>
+        <p class="mono" style="font-size:14px">📍 Tamil Nadu, India</p>
+      </div>
+      <div class="links">
+        <div class="link"><div><small>Email</small><span class="addr">lingeshwar88@gmail.com</span></div><button class="btn copy" id="copyBtn" type="button">Copy</button></div>
+        <a class="link" href="https://www.linkedin.com/in/lingeshwar-/"><div><small>LinkedIn</small><span class="addr">linkedin.com/in/lingeshwar-</span></div><span aria-hidden="true">↗</span></a>
+        <a class="link" href="https://github.com/Lingesh-08"><div><small>GitHub</small><span class="addr">github.com/Lingesh-08</span></div><span aria-hidden="true">↗</span></a>
+        <a class="link" href="https://leetcode.com/u/Lingeshwar-r"><div><small>LeetCode</small><span class="addr">leetcode.com/u/Lingeshwar-r</span></div><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Lingeshwar R</span><a href="#home" style="color:var(--soft)">Back to top ↑</a></div></footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const GH='https://github.com/Lingesh-08';
+  const work=[
+    {path:'~/codemix-scribe',title:'CodeMix Scribe',desc:'Real-time transcription for doctors and patients who switch between Tamil, Hindi and English mid-sentence, with LLM correction that keeps every script intact and automated clinical coding.',res:'0.5–0.8 s live updates · 17/17 terms coded',tags:['Spring Boot','React','FastAPI','Whisper','Gemma + LoRA'],links:[['GitHub',GH]]},
+    {path:'~/bonescale',title:'BoneScale',desc:'Pediatric bone age assessment from hand X-rays. YOLOv8 isolates 27 bones, and geometric measurements are fused with deep features in XGBoost. TIC-funded at SASTRA.',res:'2.70-month CV error · 4.63-month test error',tags:['YOLOv8','XGBoost','OpenCV','Hugging Face'],links:[['Live Demo','https://huggingface.co/'],['GitHub',GH]]},
+    {path:'~/gene-response',title:'Gene Response Predictor',desc:'Predicts how a cancer patient\'s genes respond to 5 drugs from one untreated sample, ranks the drugs, and answers research questions through a cited RAG chatbot.',res:'14% lower error · 18 s → 0.5 s API',tags:['scikit-learn','CatBoost','Gemini','BM25','React'],links:[['GitHub',GH]]},
+    {path:'~/bitcoin-forecast',title:'Bitcoin Price Forecasting',desc:'Next-day forecasting with a BiLSTM and an XGBoost correction stage, evaluated on chronological splits against a naive baseline and served through FastAPI.',res:'1.98% MAPE on held-out data',tags:['PyTorch','BiLSTM','XGBoost','FastAPI'],links:[['GitHub',GH]]}
+  ];
+  document.getElementById('workGrid').innerHTML=work.map(w=>`<article class="card">
+    <span class="path mono">${esc(w.path)}</span><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p>
+    <span class="res">${esc(w.res)}</span>
+    <div class="chips">${w.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+    <div class="go">${w.links.map(([l,u],i)=>`<a class="btn${i===0?' pri':''}" href="${esc(u)}">${esc(l)}</a>`).join('')}</div>
+  </article>`).join('');
+
+  const skills=[
+    ['Languages',['Java','Python','TypeScript','SQL','C++']],
+    ['Backend',['Spring Boot','FastAPI','REST APIs','WebSockets','JWT']],
+    ['Machine Learning',['scikit-learn','XGBoost','CatBoost','PyTorch','YOLOv8']],
+    ['AI Engineering',['LoRA fine-tuning','RAG','Gemma','Gemini','Faster-Whisper']],
+    ['Data & Cloud',['PostgreSQL','Supabase','Hugging Face','Render','Vercel']],
+    ['Fundamentals',['Data Structures','Algorithms','OOP','Operating Systems','DBMS']]
+  ];
+  document.getElementById('skillGrid').innerHTML=skills.map(([h,l])=>`<div class="skill"><h3>${esc(h)}</h3><div class="chips">${l.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>`).join('');
+
+  const btn=document.getElementById('copyBtn');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('lingeshwar88@gmail.com');btn.textContent='Copied';}
+    catch(e){btn.textContent='Select and copy';}
+    setTimeout(()=>btn.textContent='Copy',1800);
+  });
+}
+</script>
+</body>
+</html>
